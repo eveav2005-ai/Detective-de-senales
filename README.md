@@ -176,3 +176,32 @@ La más difícil fue **16-QAM**, que se confundió con PSK en 80 casos. **Hipót
 
 ### Conclusión de la semana 3
 El modelo acierta el 86.3% de las señales de prueba y casi el 100% con poco ruido. Los resultados coinciden con la teoría: FSK es la más resistente al ruido y QAM la más sensible.
+
+---
+
+## Semana 4: Demostración y documentación
+
+### 4.1 Reporte técnico
+Se hizo un reporte técnico de máximo 5 páginas con introducción, metodología, resultados y conclusiones, con las gráficas y la matriz de confusión.
+
+### 4.2 Demostración
+Al final del cuaderno se agregó una celda que genera una señal **nueva** con una modulación y un nivel de ruido al azar. El modelo la clasifica y en la gráfica se muestra la modulación real, la que dijo el modelo y su probabilidad. La celda se puede ejecutar varias veces y cada vez sale una señal diferente.
+
+```python
+k = np.random.randint(4)
+snr_demo = int(np.random.choice([-5, 0, 5, 10, 20]))
+x = normalizar(agregar_ruido(normalizar(generadores[k](np.random.uniform(0, 2*np.pi))), snr_demo))
+p = modelo.predict(x.reshape(1, N, 1), verbose=0)[0]
+```
+
+En la prueba, una señal ASK con SNR de 20 dB se clasificó correctamente con 100% de probabilidad.
+
+### 4.3 Código fuente
+El código está en Google Colab (enlace arriba) y en este repositorio, con una versión por semana (v1.0 a v4.0).
+
+---
+
+## Conclusión general
+La red convolucional aprendió a reconocer ASK, FSK, PSK y 16-QAM con **86.3%** de precisión y casi 100% con poco ruido. Los resultados coinciden con la teoría: FSK es la más resistente al ruido y QAM la más sensible.
+
+**Limitaciones:** las señales son simuladas y solo tienen ruido AWGN, solo se usaron 4 modulaciones y hubo un poco de sobreajuste (96% en entrenamiento contra 86% en prueba). Como mejora se podría probar con señales reales y más tipos de modulación.
